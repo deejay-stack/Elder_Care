@@ -1,0 +1,204 @@
+import { Form, Head } from '@inertiajs/react';
+import InputError from '@/components/input-error';
+import PasswordInput from '@/components/password-input';
+import TextLink from '@/components/text-link';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Spinner } from '@/components/ui/spinner';
+import { login } from '@/routes';
+import { store } from '@/routes/register';
+
+type Props = {
+    passwordRules: string;
+};
+
+export default function Register({ passwordRules }: Props) {
+    return (
+        <>
+            <Head title="Register" />
+            <Form
+                {...store.form()}
+                resetOnSuccess={['password', 'password_confirmation']}
+                disableWhileProcessing
+                className="flex flex-col gap-6"
+            >
+                {({ processing, errors }) => (
+                    <>
+                        <div className="grid gap-6">
+                            <div className="grid gap-2">
+                                <Label htmlFor="role">I am joining as</Label>
+                                <select
+                                    id="role"
+                                    name="role"
+                                    aria-invalid={Boolean(errors.role)}
+                                    aria-describedby={
+                                        errors.role ? 'role-error' : undefined
+                                    }
+                                    defaultValue="family"
+                                    className="care-select"
+                                >
+                                    <option value="family">
+                                        A family member seeking care
+                                    </option>
+                                    <option value="caregiver">
+                                        A caregiver offering assistance
+                                    </option>
+                                </select>
+                                <InputError
+                                    id="role-error"
+                                    message={errors.role}
+                                />
+                            </div>
+                            <div className="grid gap-2">
+                                <Label htmlFor="name">Name</Label>
+                                <Input
+                                    id="name"
+                                    type="text"
+                                    required
+                                    autoFocus
+                                    autoComplete="name"
+                                    name="name"
+                                    aria-invalid={Boolean(errors.name)}
+                                    aria-describedby={
+                                        errors.name ? 'name-error' : undefined
+                                    }
+                                    placeholder="Full name"
+                                />
+                                <InputError
+                                    message={errors.name}
+                                    className="mt-2"
+                                />
+                            </div>
+
+                            <div className="grid gap-2">
+                                <Label htmlFor="email">Email address</Label>
+                                <Input
+                                    id="email"
+                                    type="email"
+                                    required
+                                    autoComplete="email"
+                                    name="email"
+                                    aria-invalid={Boolean(errors.email)}
+                                    aria-describedby={
+                                        errors.email ? 'email-error' : undefined
+                                    }
+                                    placeholder="email@example.com"
+                                />
+                                <InputError
+                                    id="email-error"
+                                    message={errors.email}
+                                />
+                            </div>
+
+                            <div className="grid gap-2">
+                                <Label htmlFor="password">Password</Label>
+                                <PasswordInput
+                                    id="password"
+                                    required
+                                    autoComplete="new-password"
+                                    name="password"
+                                    aria-invalid={Boolean(errors.password)}
+                                    aria-describedby={
+                                        errors.password
+                                            ? 'password-error'
+                                            : undefined
+                                    }
+                                    placeholder="Password"
+                                    passwordrules={passwordRules}
+                                />
+                                <InputError
+                                    id="password-error"
+                                    message={errors.password}
+                                />
+                            </div>
+
+                            <div className="grid gap-2">
+                                <Label htmlFor="password_confirmation">
+                                    Confirm password
+                                </Label>
+                                <PasswordInput
+                                    id="password_confirmation"
+                                    required
+                                    autoComplete="new-password"
+                                    name="password_confirmation"
+                                    aria-invalid={Boolean(
+                                        errors.password_confirmation,
+                                    )}
+                                    aria-describedby={
+                                        errors.password_confirmation
+                                            ? 'password_confirmation-error'
+                                            : undefined
+                                    }
+                                    placeholder="Confirm password"
+                                    passwordrules={passwordRules}
+                                />
+                                <InputError
+                                    message={errors.password_confirmation}
+                                />
+                            </div>
+
+                            <label className="care-check">
+                                <input
+                                    type="checkbox"
+                                    name="privacy_accepted"
+                                    aria-invalid={Boolean(
+                                        errors.privacy_accepted,
+                                    )}
+                                    aria-describedby={
+                                        errors.privacy_accepted
+                                            ? 'privacy_accepted-error'
+                                            : undefined
+                                    }
+                                    value="1"
+                                    required
+                                />
+                                <span>
+                                    I have read the{' '}
+                                    <a
+                                        href="/privacy"
+                                        target="_blank"
+                                        rel="noreferrer"
+                                    >
+                                        privacy notice
+                                    </a>{' '}
+                                    and agree to the{' '}
+                                    <a
+                                        href="/terms"
+                                        target="_blank"
+                                        rel="noreferrer"
+                                    >
+                                        terms of use
+                                    </a>
+                                    .
+                                </span>
+                            </label>
+                            <InputError
+                                id="privacy_accepted-error"
+                                message={errors.privacy_accepted}
+                            />
+                            <Button
+                                type="submit"
+                                className="mt-2 w-full"
+                                data-test="register-user-button"
+                            >
+                                {processing && <Spinner />}
+                                Create account
+                            </Button>
+                        </div>
+
+                        <div className="text-center text-sm text-muted-foreground">
+                            Already have an account?{' '}
+                            <TextLink href={login()}>Log in</TextLink>
+                        </div>
+                    </>
+                )}
+            </Form>
+        </>
+    );
+}
+
+Register.layout = {
+    title: 'Create an account',
+    description: 'Enter your details below to create your account',
+};

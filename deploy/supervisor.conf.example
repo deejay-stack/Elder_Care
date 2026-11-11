@@ -1,0 +1,28 @@
+; Replace paths/user/PHP executable for the actual Linux host.
+[program:eldercare-queue]
+command=/usr/bin/php8.5 /srv/eldercare/current/artisan queue:work --sleep=1 --tries=5 --backoff=5 --timeout=60 --max-time=3600
+directory=/srv/eldercare/current
+user=eldercare
+autostart=true
+autorestart=true
+stopasgroup=true
+killasgroup=true
+stopwaitsecs=90
+redirect_stderr=true
+stdout_logfile=/var/log/eldercare/queue.log
+stdout_logfile_maxbytes=10MB
+stdout_logfile_backups=5
+
+[program:eldercare-reverb]
+command=/usr/bin/php8.5 /srv/eldercare/current/artisan reverb:start --host=127.0.0.1 --port=8080
+directory=/srv/eldercare/current
+user=eldercare
+autostart=true
+autorestart=true
+stopasgroup=true
+killasgroup=true
+stopwaitsecs=30
+redirect_stderr=true
+stdout_logfile=/var/log/eldercare/reverb.log
+stdout_logfile_maxbytes=10MB
+stdout_logfile_backups=5
